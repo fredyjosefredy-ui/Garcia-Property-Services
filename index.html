@@ -1,1438 +1,541 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garcia Property Services</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f7f7f7;
-      color: #222;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    :root {
-      --dark: #111111;
-      --dark-2: #1c1c1c;
-      --yellow: #d7f15c;
-      --yellow-dark: #c7e24d;
-      --light: #ffffff;
-      --muted: #6b6b6b;
-      --section: #f8f8f8;
-      --border: #e8e8e8;
-      --shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
-
-    .container {
-      width: min(1180px, 92%);
-      margin: 0 auto;
-    }
-
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(17,17,17,0.95);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 0;
-    }
-
-    .logo {
-      color: white;
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-
-    .logo span {
-      color: var(--yellow);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 28px;
-      align-items: center;
-    }
-
-    nav a {
-      color: white;
-      font-weight: 600;
-      transition: 0.25s ease;
-    }
-
-    nav a:hover {
-      color: var(--yellow);
-    }
-
-    .nav-btn {
-      padding: 12px 18px;
-      background: var(--yellow);
-      color: #111;
-      border-radius: 10px;
-      font-weight: 800;
-    }
-
-    .nav-btn:hover {
-      background: var(--yellow-dark);
-      color: #111;
-    }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      min-height: 88vh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-
-    .slideshow {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1.6s ease-in-out;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .slide.active {
-      opacity: 1;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.58));
-      z-index: 1;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      color: white;
-      padding: 70px 0;
-      max-width: 760px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(215,241,92,0.18);
-      color: var(--yellow);
-      border: 1px solid rgba(215,241,92,0.32);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4.4rem);
-      line-height: 1.05;
-      margin-bottom: 22px;
-      font-weight: 800;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: rgba(255,255,255,0.92);
-      max-width: 700px;
-      margin-bottom: 34px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 15px 24px;
-      border-radius: 12px;
-      font-weight: 800;
-      transition: 0.25s ease;
-    }
-
-    .btn-primary {
-      background: var(--yellow);
-      color: #111;
-    }
-
-    .btn-primary:hover {
-      background: var(--yellow-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      border: 2px solid white;
-      color: white;
-    }
-
-    .btn-secondary:hover {
-      background: white;
-      color: #111;
-    }
-
-    /* SECTION GENERAL */
-    section {
-      padding: 88px 0;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #fff4d3;
-      color: #916300;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 3vw, 3rem);
-      margin-bottom: 16px;
-      color: #1a1a1a;
-      line-height: 1.1;
-    }
-
-    .section-text {
-      color: var(--muted);
-      max-width: 760px;
-      font-size: 1.05rem;
-      margin-bottom: 34px;
-    }
-
-    /* TRUST */
-    #trust {
-      background: linear-gradient(180deg, #f7f7f7 0%, #ffffff 100%);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 34px;
-      align-items: stretch;
-    }
-
-    .trust-main {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px;
-      box-shadow: var(--shadow);
-    }
-
-    .trust-main h3 {
-      font-size: 1.5rem;
-      margin-bottom: 14px;
-      color: #111;
-    }
-
-    .trust-main p {
-      color: #565656;
-      margin-bottom: 16px;
-      font-size: 1.02rem;
-    }
-
-    .trust-list {
-      display: grid;
-      gap: 16px;
-    }
-
-    .trust-item {
-      background: linear-gradient(135deg, #111 0%, #202020 100%);
-      color: white;
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .trust-item h4 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      color: var(--yellow);
-    }
-
-    .trust-item p {
-      color: rgba(255,255,255,0.86);
-    }
-
-    /* ABOUT */
-    #about {
-      background: white;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 38px;
-      align-items: stretch;
-    }
-
-    .about-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 34px;
-      box-shadow: var(--shadow);
-    }
-
-    .about-card p {
-      color: #505050;
-      margin-bottom: 16px;
-      font-size: 1.02rem;
-    }
-
-    .about-points {
-      display: grid;
-      gap: 16px;
-    }
-
-    .point {
-      background: linear-gradient(135deg, #111 0%, #202020 100%);
-      color: white;
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .point h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-      color: var(--yellow);
-    }
-
-    .point p {
-      color: rgba(255,255,255,0.86);
-      font-size: 0.97rem;
-    }
-
-    /* SERVICES */
-    #services {
-      background: linear-gradient(180deg, #f7f7f7 0%, #f2f2f2 100%);
-    }
-
-    .services-header {
-      max-width: 760px;
-      margin-bottom: 28px;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .service-card {
-      background: white;
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      transition: 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .service-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 6px;
-      background: var(--yellow);
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .service-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-      color: #111;
-    }
-
-    .service-card p {
-      color: #5f5f5f;
-    }
-
-    /* WHY US */
-    #why-us {
-      background: white;
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 26px;
-    }
-
-    .why-main {
-      background: linear-gradient(135deg, #141414 0%, #262626 100%);
-      border-radius: 24px;
-      padding: 36px;
-      color: white;
-      box-shadow: var(--shadow);
-    }
-
-    .why-main h3 {
-      color: var(--yellow);
-      font-size: 1.4rem;
-      margin-bottom: 16px;
-    }
-
-    .why-main p {
-      color: rgba(255,255,255,0.88);
-      font-size: 1.03rem;
-      margin-bottom: 16px;
-    }
-
-    .why-list {
-      display: grid;
-      gap: 18px;
-    }
-
-    .why-item {
-      background: #fffef4;
-      border: 1px solid #f0e7b5;
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .why-item h4 {
-      margin-bottom: 8px;
-      font-size: 1.08rem;
-      color: #111;
-    }
-
-    .why-item p {
-      color: #666;
-    }
-
-    /* REVIEWS */
-    #reviews {
-      background: #f8f8f8;
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 26px;
-    }
-
-    .review-card {
-      background: white;
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      transition: 0.25s ease;
-    }
-
-    .review-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .review-card.featured {
-      background: linear-gradient(135deg, #141414 0%, #2a2a2a 100%);
-      border: none;
-    }
-
-    .review-card p {
-      color: #5d5d5d;
-      margin-bottom: 18px;
-      font-size: 1rem;
-    }
-
-    .review-card h4 {
-      color: #111;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
-    }
-
-    .review-card span {
-      color: #7a7a7a;
-      font-size: 0.95rem;
-    }
-
-    .review-card.featured p,
-    .review-card.featured h4,
-    .review-card.featured span {
-      color: white;
-    }
-
-    /* GALLERY */
-    #gallery {
-      background: #f8f8f8;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 26px;
-    }
-
-    .gallery-item {
-      overflow: hidden;
-      border-radius: 18px;
-      background: white;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.04);
-    }
-
-    /* ADD THIS */
-    .gallery-slider {
-      position: relative;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .gallery-slider img {
-      width: 100%;
-      border-radius: 14px;
-    }
-
-    .gallery-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0,0,0,0.6);
-      color: white;
-      border: none;
-      font-size: 26px;
-      padding: 12px 18px;
-      cursor: pointer;
-      border-radius: 10px;
-    }
-
-    .gallery-arrow.left {
-      left: 10px;
-    }
-
-    .gallery-arrow.right {
-      right: 10px;
-    }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EZ Landscape Solutions — Lawn Care & Landscaping in Winchester, VA</title>
+<meta name="description" content="College-run lawn care, mulch installs, cleanups, and seasonal work in Winchester, VA. Nextdoor Neighborhood Favorite 2025 & 2026."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-dark:#0a0f08;--bg-section:#111a0e;--bg-warm:#1c1a15;
+  --green-deep:#0f2a1a;--green-mid:#1a3d28;--green-accent:#3a7d44;--green-light:#6db86b;
+  --orange:#e8722b;--orange-hover:#d4621f;
+  --text-light:#f0ede6;--text-muted:#a8a498;--text-dark:#1a1a1a;
+  --gold:#c9a84c;--gold-bg:rgba(201,168,76,0.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg-dark);color:var(--text-light);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1200px,92%);margin:0 auto;overflow-wrap:break-word}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,15,8,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06);transition:background .3s}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:.5px}
+.logo span{color:#fff}
+.nav-links{display:flex;gap:24px;align-items:center;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);font-weight:500;font-size:.92rem;transition:.25s}
+.nav-links a:hover{color:#fff}
+.nav-cta{padding:10px 20px;background:var(--orange);color:#fff!important;border-radius:8px;font-weight:700;font-size:.9rem;transition:.25s}
+.nav-cta:hover{background:var(--orange-hover);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:#fff;transition:.3s}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease-in-out}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover}
+.hero-slide:nth-child(1) img{animation:kb1 20s ease-in-out infinite alternate}
+.hero-slide:nth-child(2) img{animation:kb2 22s ease-in-out infinite alternate}
+.hero-slide:nth-child(3) img{animation:kb3 18s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.hero-slide img{animation:none!important}}
+@keyframes kb1{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-2%,-1%)}}
+@keyframes kb2{0%{transform:scale(1.05) translate(1%,0)}100%{transform:scale(1) translate(-1%,-2%)}}
+@keyframes kb3{0%{transform:scale(1) translate(-1%,1%)}100%{transform:scale(1.1) translate(1%,-1%)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,15,8,.78) 0%,rgba(15,42,26,.6) 50%,rgba(10,15,8,.82) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;padding:140px 0 100px;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-bg);color:var(--gold);border:1px solid rgba(201,168,76,.3);padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:24px}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:700;line-height:.95;margin-bottom:16px;letter-spacing:1px;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:#fff}
+.hero-services{font-size:.9rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:2px;font-weight:500;margin-bottom:28px;line-height:1.8}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,.75);max-width:580px;margin-bottom:36px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 28px;border-radius:10px;font-weight:700;font-size:.95rem;transition:.25s;cursor:pointer;border:none}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 4px 16px rgba(232,114,43,.25)}
+.btn-primary:hover{background:var(--orange-hover);transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,114,43,.4)}
+.btn-ghost{border:2px solid rgba(255,255,255,.4);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero-trust{display:flex;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-trust-item{text-align:center}
+.hero-trust-item .num{font-size:1.8rem;font-weight:800;color:#fff}
+.hero-trust-item .label{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+/* SERVICES */
+#services{background:var(--green-deep);padding:100px 0}
+.services-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-block;padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.tag-green{background:rgba(255,255,255,.08);color:#fff}
+.tag-orange{background:rgba(232,114,43,.12);color:var(--orange)}
+.tag-gold{background:var(--gold-bg);color:var(--gold)}
+.section-title{font-family:'Oswald',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:600;line-height:1.1;margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
+.section-sub{color:var(--text-muted);font-size:1.05rem;max-width:600px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{background:var(--green-mid);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:32px 28px;transition:.3s;position:relative;overflow:hidden}
+.service-card:hover{transform:translateY(-4px);border-color:var(--green-accent);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.service-num{font-size:3rem;font-weight:800;color:rgba(255,255,255,.1);position:absolute;top:16px;right:20px;line-height:1}
+.service-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px;color:#fff}
+.service-card p{color:var(--text-muted);font-size:.93rem;line-height:1.6}
+
+/* GALLERY */
+#gallery{background:var(--bg-warm);padding:100px 0}
+.gallery-header{text-align:center;margin-bottom:48px}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:300px;gap:10px}
+.gitem{border-radius:10px;overflow:hidden;position:relative;cursor:pointer}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gitem:hover img{transform:scale(1.05)}
+.gitem-cap{position:absolute;bottom:0;left:0;right:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:.3s}
+.gitem:hover .gitem-cap{opacity:1}
+.gitem-cap span{color:#fff;font-size:.85rem;font-weight:600}
+.gitem-cap small{display:block;color:rgba(255,255,255,.6);font-size:.75rem;margin-top:2px}
+.gitem.featured{grid-column:span 7;grid-row:span 2}
+.gitem.med{grid-column:span 5}
+.gitem.sm{grid-column:span 4}
+
+/* REVIEWS */
+#reviews{background:linear-gradient(180deg,var(--bg-section) 0%,#15200f 100%);padding:100px 0;overflow:hidden}
+.review-award{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);padding:12px 20px;border-radius:12px;margin-bottom:36px;max-width:100%;flex-wrap:wrap}
+.review-award span{color:var(--gold);font-weight:600;font-size:.9rem}
+.review-featured{background:var(--green-deep);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:48px 40px;margin-bottom:40px;position:relative}
+.review-featured::before{content:'\201C';position:absolute;top:12px;left:28px;font-size:5rem;color:rgba(201,168,76,.18);font-family:Georgia,serif;line-height:1}
+.review-featured blockquote{font-size:1.15rem;line-height:1.8;color:var(--text-light);margin-bottom:16px;font-style:italic}
+.review-featured .r-name{font-weight:700;color:var(--gold)}
+.review-featured .r-loc{color:var(--text-muted);font-size:.85rem}
+.reviews-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px;margin-top:8px;max-width:100%}
+.reviews-scroll::-webkit-scrollbar{height:4px}
+.reviews-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:4px}
+.reviews-scroll::-webkit-scrollbar-thumb{background:var(--green-accent);border-radius:4px}
+.r-card{flex:0 0 min(310px,85vw);scroll-snap-align:start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px}
+.r-card blockquote{font-size:.9rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:12px;font-style:italic}
+.r-card .r-name{font-weight:600;color:#fff;font-size:.88rem}
+.r-card .r-loc{color:var(--text-muted);font-size:.78rem}
+
+/* PRICING */
+#pricing{background:var(--bg-dark);padding:100px 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.price-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;text-align:center;transition:.3s}
+.price-card:hover{border-color:var(--green-accent);transform:translateY(-3px)}
+.price-card h3{font-size:1.2rem;margin-bottom:6px}
+.price-card .desc{color:var(--text-muted);font-size:.88rem;margin-bottom:16px}
+.price-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.95rem}
+.price-row strong{color:#fff;font-size:1.1rem}
+.pricing-note{margin-top:28px;color:var(--text-muted);font-size:.88rem;text-align:center;max-width:700px;margin-left:auto;margin-right:auto}
 
 /* PROCESS */
-#process {
-  background: white;
+#process{background:var(--bg-section);padding:80px 0}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.process-step{text-align:center;padding:28px 16px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:16px}
+.process-step h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.process-step p{color:var(--text-muted);font-size:.88rem}
+
+/* CONTACT / BOOKING */
+#contact{background:var(--green-deep);padding:100px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;margin-bottom:16px}
+.contact-info p{color:var(--text-muted);font-size:1.02rem;margin-bottom:20px;line-height:1.7}
+.contact-phone{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:10px}
+.contact-email{color:var(--text-muted);font-size:.95rem;margin-bottom:16px}
+.booking-box{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:32px}
+.booking-box h3{font-size:1.2rem;font-weight:700;margin-bottom:20px}
+.booking-box label{display:block;color:var(--text-muted);font-size:.82rem;font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.booking-box select,.booking-box input,.booking-box textarea{width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font-size:.93rem;margin-bottom:14px;font-family:inherit}
+.booking-box select option{background:#1a1a1a}
+.booking-box textarea{resize:vertical;min-height:70px}
+#smsBtn{width:100%;text-align:center;display:block}
+.booking-note{text-align:center;margin-top:10px;color:var(--text-muted);font-size:.82rem}
+
+/* FOOTER */
+footer{background:#060a04;padding:40px 0 28px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:18px}
+.footer-links a{color:var(--text-muted);font-size:.85rem;transition:.2s}
+.footer-links a:hover{color:#fff}
+.footer-copy{color:rgba(255,255,255,.25);font-size:.8rem;text-align:center;margin-top:20px}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);align-items:center;justify-content:center;cursor:pointer}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:8px;object-fit:contain}
+.lightbox-close{position:absolute;top:20px;right:28px;color:#fff;font-size:2rem;cursor:pointer;z-index:2001}
+
+/* MOBILE */
+@media(max-width:860px){
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,15,8,.98);flex-direction:column;justify-content:center;align-items:center;gap:24px;z-index:999}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1.1rem}
+  .burger{display:flex;z-index:1001}
+  .burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+  .hero-content{padding:120px 0 60px}
+  .hero h1{font-size:2.4rem}
+  .hero-services{font-size:.75rem;letter-spacing:1px}
+  .hero-trust{flex-wrap:wrap;gap:16px}
+  .hero-trust-item .label{font-size:.7rem;letter-spacing:.5px}
+  .services-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .gitem.featured{grid-column:span 2;grid-row:span 1}
+  .gitem.med,.gitem.sm{grid-column:span 1}
+  .gitem-cap{opacity:1}
+  .contact-grid{grid-template-columns:1fr}
+  .review-featured{padding:28px 20px}
+  .r-card{flex:0 0 280px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .pricing-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
 }
-
-    /* PROCESS */
-    #process {
-      background: white;
-    }
-
-    .process-wrap {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 30px;
-      align-items: center;
-    }
-
-    .process-steps {
-      display: grid;
-      gap: 18px;
-    }
-
-    .step {
-      display: flex;
-      gap: 16px;
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .step-number {
-      min-width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--yellow);
-      color: #111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .step h4 {
-      margin-bottom: 6px;
-      font-size: 1.08rem;
-      color: #111;
-    }
-
-    .step p {
-      color: #666;
-    }
-
-    .process-photo {
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      min-height: 520px;
-      background: #ddd;
-    }
-
-    .process-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* CONTACT */
-    #contact {
-      background: linear-gradient(180deg, #111 0%, #1b1b1b 100%);
-      color: white;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 30px;
-      align-items: start;
-    }
-
-    .contact-info {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 24px;
-      padding: 30px;
-    }
-
-    .contact-info h3 {
-      color: var(--yellow);
-      margin-bottom: 16px;
-      font-size: 1.4rem;
-    }
-
-    .contact-info p {
-      color: rgba(255,255,255,0.84);
-      margin-bottom: 14px;
-    }
-
-    .contact-form {
-      background: white;
-      color: #111;
-      border-radius: 24px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #222;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 14px 15px;
-      border: 1px solid #d8d8d8;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-family: inherit;
-    }
-
-    .field textarea {
-      min-height: 150px;
-      resize: vertical;
-    }
-
-    .submit-btn {
-      width: 100%;
-      border: none;
-      background: var(--yellow);
-      color: #111;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .submit-btn:hover {
-      background: var(--yellow-dark);
-    }
-
-    /* FOOTER */
-    footer {
-      background: #0d0d0d;
-      color: rgba(255,255,255,0.72);
-      text-align: center;
-      padding: 24px 15px;
-      font-size: 0.95rem;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .services-grid,
-      .gallery-grid,
-      .reviews-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid,
-      .why-grid,
-      .process-wrap,
-      .contact-grid,
-      .trust-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav {
-        flex-direction: column;
-        gap: 14px;
-        align-items: flex-start;
-      }
-
-      nav ul {
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .hero {
-        min-height: 78vh;
-      }
-
-      .hero h1 {
-        font-size: 2.4rem;
-      }
-
-      .services-grid,
-      .gallery-grid,
-      .form-row,
-      .reviews-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .process-photo {
-        min-height: 340px;
-      }
-    }
-    /* LAWN PRICING */
-#lawn-pricing {
-  background: white;
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:240px}
+  .gitem.featured,.gitem.med,.gitem.sm{grid-column:span 1}
+  .hero-btns{flex-direction:column}
+  .btn{width:100%;text-align:center}
+  .process-grid{grid-template-columns:1fr}
 }
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 26px;
-}
-
-.pricing-card {
-  background: #fff;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  transition: 0.25s ease;
-}
-
-.pricing-card:hover {
-  transform: translateY(-4px);
-}
-
-.pricing-image img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  display: block;
-}
-
-.pricing-content {
-  padding: 24px;
-}
-
-.pricing-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  color: #111;
-}
-
-.pricing-desc {
-  color: #666;
-  margin-bottom: 18px;
-}
-
-.price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-top: 1px solid #ececec;
-  font-size: 1rem;
-}
-
-.price-row strong {
-  font-size: 1.15rem;
-  color: #111;
-}
-
-.pricing-note {
-  margin-top: 28px;
-  background: #f8f8f8;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.pricing-note p {
-  color: #666;
-  max-width: 760px;
-}
-
-@media (max-width: 1024px) {
-  .pricing-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .pricing-grid {
-    grid-template-columns: 1fr;
-  }
-}
-  </style>
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav">
-      <a href="#top" class="logo">Garcia <span>Property Services</span></a>
-
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#lawn-pricing">Lawn Care</a></li>
-          <li><a href="#gallery">My Work</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="nav-btn" href="#contact">Get an Estimate</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero" id="top">
-    <div class="slideshow">
-      <div class="slide active" style="background-image:url('Image 72.jpeg');"></div>
-      <div class="slide" style="background-image:url('Image 69.jpeg');"></div>
-      <div class="slide" style="background-image:url('Image 21.jpeg');"></div>
-      <div class="slide" style="background-image:url('Image 58.jpeg');"></div>
-      <div class="slide" style="background-image:url('Image 31.jpeg');"></div>
-    </div>
-
-    <div class="hero-overlay"></div>
-
-    <div class="container hero-content">
-      <span class="hero-badge">Reliable outdoor work with real results</span>
-      <h1>Property Services Done Right</h1>
-      <p>
-        College run lawn care, mulch installs, cleanups, seasonal work,
-        and real project photos from jobs completed with care. Backed by local reviews
-        and recognized as a Nextdoor Neighborhood Favorite in 2025.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#gallery" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-secondary">Get an Estimate</a>
-      </div>
-    </div>
-  </section>
-  <section id="lawn-pricing">
-  <div class="container">
-    <span class="tag">Lawn care pricing</span>
-    <h2 class="section-title">Simple lawn care pricing</h2>
-    <p class="section-text">
-      Routine mowing prices based on lawn size and service frequency. Weekly service is discounted,
-      while biweekly service is priced a little higher due to extra growth and cleanup.
-    </p>
-
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-image">
-          <img src="Image 84.jpeg" alt="Small striped lawn">
-        </div>
-        <div class="pricing-content">
-          <h3>Small Lawn</h3>
-          <p class="pricing-desc">
-            Best for smaller residential lots, townhomes, and compact front/back yards.
-          </p>
-
-          <div class="price-row">
-            <span>Weekly</span>
-            <strong>$50</strong>
-          </div>
-
-          <div class="price-row">
-            <span>Biweekly</span>
-            <strong>$60</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="pricing-card">
-        <div class="pricing-image">
-          <img src="Image 83.jpeg" alt="Medium striped lawn">
-        </div>
-        <div class="pricing-content">
-          <h3>Medium Lawn</h3>
-          <p class="pricing-desc">
-            Best for average residential properties with a moderate mowing area.
-          </p>
-
-          <div class="price-row">
-            <span>Weekly</span>
-            <strong>$65</strong>
-          </div>
-
-          <div class="price-row">
-            <span>Biweekly</span>
-            <strong>$75</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="pricing-card">
-        <div class="pricing-image">
-          <img src="Image 85.jpeg" alt="Large striped lawn">
-        </div>
-        <div class="pricing-content">
-          <h3>Large Lawn</h3>
-          <p class="pricing-desc">
-            Best for larger residential lots with more open mowing space and longer cut time.
-          </p>
-
-          <div class="price-row">
-            <span>Weekly</span>
-            <strong>$85</strong>
-          </div>
-
-          <div class="price-row">
-            <span>Biweekly</span>
-            <strong>$100</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pricing-note">
-      <p>
-        Pricing is based on standard lawn conditions. Overgrown grass, first cuts, steep hills,
-        excessive edging, pet waste, obstacles, and extra cleanup may increase price.
-      </p>
-      <a href="#contact" class="btn btn-primary">Get Scheduled</a>
-    </div>
+<!-- NAV -->
+<header>
+<div class="container">
+<div class="nav">
+  <a href="/" class="logo">EZ <span>Landscape Solutions</span></a>
+  <ul class="nav-links" id="navMenu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Projects</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="about.html">About Me</a></li>
+    <li><a href="tel:+15712588573" style="font-weight:700;letter-spacing:.5px">(571) 258-8573</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Service</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="document.getElementById('navMenu').classList.toggle('open');this.classList.toggle('open')">
+    <span></span><span></span><span></span>
   </div>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg">
+  <div class="hero-slide active"><img src="assets/hero-ai-1-web.jpg" alt="Beautifully landscaped yard at golden hour"/></div>
+  <div class="hero-slide"><img src="assets/hero-ai-2-web.jpg" alt="Fresh mulch install with lush plantings"/></div>
+  <div class="hero-slide"><img src="assets/hero-nd.jpg" alt="EZ Landscape Solutions completed project"/></div>
+</div>
+<div class="hero-overlay"></div>
+<div class="container">
+<div class="hero-content">
+  <div class="hero-badge">★ Nextdoor Neighborhood Favorite — 2025 & 2026</div>
+  <h1>Your property.<br>Done right.</h1>
+  <div class="hero-services">Lawn Care &nbsp;|&nbsp; Mulch &nbsp;|&nbsp; Cleanups &nbsp;|&nbsp; Gravel &nbsp;|&nbsp; Seasonal Services</div>
+  <p>Real project photos, real reviews, fair pricing. Winchester, VA and surrounding areas.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn btn-primary">Book a Service</a>
+    <a href="#gallery" class="btn btn-ghost">View My Work</a>
+  </div>
+  <div class="hero-trust">
+    <div class="hero-trust-item"><div class="num">94</div><div class="label">Neighborhoods</div></div>
+    <div class="hero-trust-item"><div class="num">7+</div><div class="label">Years Running</div></div>
+    <div class="hero-trust-item"><div class="num">★</div><div class="label">Fave '25 &amp; '26</div></div>
+  </div>
+</div>
+</div>
 </section>
 
-  <section id="trust">
-    <div class="container">
-      <span class="tag">Trusted locally</span>
-      <h2 class="section-title">Recognized by the community</h2>
-      <p class="section-text">
-        Garcia Property Services was recognized as a Nextdoor Neighborhood Favorite in 2025,
-        with recommendations from local homeowners who value reliable service, communication,
-        fair pricing, and real results.
-      </p>
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+<div class="services-header">
+  <div class="section-tag tag-green">What I offer</div>
+  <h2 class="section-title">Services</h2>
+  <p class="section-sub">General outdoor work that improves curb appeal and keeps your property looking sharp.</p>
+</div>
+<div class="services-grid">
+  <div class="service-card"><div class="service-num">01</div><h3>Lawn Care</h3><p>Mowing, weedeating, edging, and recurring yard maintenance — weekly or biweekly.</p></div>
+  <div class="service-card"><div class="service-num">02</div><h3>Mulch Installs</h3><p>Fresh mulch installs and bed refreshes that instantly upgrade the look of your landscape.</p></div>
+  <div class="service-card"><div class="service-num">03</div><h3>Cleanups</h3><p>Leaf removal, debris cleanup, overgrowth clearing, and general property refresh.</p></div>
+  <div class="service-card"><div class="service-num">04</div><h3>Gravel &amp; Rock Work</h3><p>River rock and gravel installs to improve drainage, function, and appearance.</p></div>
+  <div class="service-card"><div class="service-num">05</div><h3>Seasonal Services</h3><p>Snow removal, seasonal cleanups, and property maintenance throughout the year.</p></div>
+  <div class="service-card"><div class="service-num">06</div><h3>Landscape Touch-Ups</h3><p>Trimming, bed definition, weeding, and small visual improvements that make a big difference.</p></div>
+</div>
+</div>
+</section>
 
-      <div class="trust-grid">
-        <div class="trust-main">
-          <h3>Nextdoor Neighborhood Favorite 2025</h3>
-          <p>
-            This recognition reflects the support of real homeowners who have trusted a group of college students - Garcia
-            Property Services for lawn care, cleanups, mulch installs, and property improvement work.
-          </p>
-          <p>
-            The goal is always the same: Do the work right,
-            and leave the property looking noticeably better than before, and leave the customer happy with the results,.
-          </p>
-        </div>
+<!-- GALLERY -->
+<section id="gallery">
+<div class="container">
+<div class="gallery-header">
+  <div class="section-tag tag-orange">Our Work</div>
+  <h2 class="section-title" style="color:#f0ede6">Landscaping Projects</h2>
+  <p class="section-sub">Real photos from completed jobs — mulch installs, mowing, cleanups, rock work, and seasonal services.</p>
+</div>
+<div class="gallery-grid">
+  <div class="gitem featured" onclick="openLightbox(this)">
+    <img src="assets/fb-commercial-mulch.jpg" alt="Commercial mulch install at restaurant" loading="lazy"/>
+    <div class="gitem-cap"><span>Commercial mulch install</span><small>Fresh dark mulch beds, ornamental grasses, restaurant property</small></div>
+  </div>
+  <div class="gitem med" onclick="openLightbox(this)">
+    <img src="assets/fb-patio.jpg" alt="Stamped concrete patio with iron railings" loading="lazy"/>
+    <div class="gitem-cap"><span>Stamped concrete patio</span><small>Sealed ashlar slate pattern with iron railings</small></div>
+  </div>
+  <div class="gitem med" onclick="openLightbox(this)">
+    <img src="assets/fb-stone-mulch.jpg" alt="Foundation mulch with decorative stone edging" loading="lazy"/>
+    <div class="gitem-cap"><span>Foundation bed with stone edging</span><small>Mulch, blue spruce, decorative rock border</small></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/mulch-2.jpg" alt="Commercial mulch and shrub trimming" loading="lazy"/>
+    <div class="gitem-cap"><span>Commercial mulch and trim</span><small>Fresh beds, trimmed boxwoods</small></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/fb-entrance-mulch.jpg" alt="Entrance mulch and brick paver walkway" loading="lazy"/>
+    <div class="gitem-cap"><span>Entrance mulch and pavers</span><small>Brick walkway, fresh beds, trimmed shrubs</small></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/fb-building-mulch.jpg" alt="Fresh mulch at commercial building" loading="lazy"/>
+    <div class="gitem-cap"><span>Building mulch refresh</span><small>Fresh dark mulch, foundation shrubs</small></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/fb-8.jpg" alt="Property work" loading="lazy"/>
+    <div class="gitem-cap"><span>Property project</span></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/cleanup-1.jpg" alt="Yard cleanup" loading="lazy"/>
+    <div class="gitem-cap"><span>Yard cleanup</span><small>Debris cleared, lawn prepped</small></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/rock-2.jpg" alt="Gravel install along foundation" loading="lazy"/>
+    <div class="gitem-cap"><span>Foundation gravel</span><small>Crushed gravel drainage install</small></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/fb-6.jpg" alt="Completed landscaping" loading="lazy"/>
+    <div class="gitem-cap"><span>Completed property</span></div>
+  </div>
+  <div class="gitem sm" onclick="openLightbox(this)">
+    <img src="assets/fb-5.jpg" alt="Finished landscaping project" loading="lazy"/>
+    <div class="gitem-cap"><span>Finished project</span></div>
+  </div>
+</div>
+</div>
+</section>
 
-        <div class="trust-list">
-          <div class="trust-item">
-            <h4>Local recommendations</h4>
-            <p>Real feedback from homeowners across Virginia and nearby neighborhoods.</p>
-          </div>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<div class="lightbox-close">&times;</div>
+<img id="lightbox-img" src="data:," alt="" style="display:none"/>
+</div>
 
-          <div class="trust-item">
-            <h4>Reliable communication</h4>
-            <p>Clients consistently mention punctuality, professionalism, and follow through.</p>
-          </div>
+<!-- REVIEWS -->
+<section id="reviews">
+<div class="container">
+<div style="text-align:center;margin-bottom:48px">
+  <div class="section-tag tag-gold">Real Reviews</div>
+  <h2 class="section-title">What homeowners are saying</h2>
+</div>
+<div class="review-award">
+  <span>🏆</span>
+  <span>Nextdoor Neighborhood Favorite — 2025 & 2026 · Voted by neighbours in Winchester · 94 neighborhoods</span>
+</div>
+<div class="review-featured">
+  <blockquote>"Jose is amazing! My husband is a disabled veteran, we both work full time and have children, one with special needs. I found Jose here on Nextdoor and he came out THE SAME DAY! He was very thorough and even cleaned up the grass from the walk and driveway. It's clear he cares about his work and the people he helps. He's never missed a mow since!"</blockquote>
+  <div class="r-name">Pam Cargo</div>
+  <div class="r-loc">Carlisle Heights</div>
+</div>
+<div class="reviews-scroll">
+  <div class="r-card">
+    <blockquote>"I couldn't be happier with the work done by Jose. He was punctual, professional, and took great care in every detail of my yard. From mowing and edging to cleanup, everything was done with a level of precision and pride that really shows."</blockquote>
+    <div class="r-name">Lesley Watterson</div><div class="r-loc">Sovereign Village</div>
+  </div>
+  <div class="r-card">
+    <blockquote>"Jose has been taking care of my lawn for about 2 months and it looks amazing. He's very communicative and timely, not to mention hard working and honest."</blockquote>
+    <div class="r-name">Kristie Clark</div><div class="r-loc">Greenbriar</div>
+  </div>
+  <div class="r-card">
+    <blockquote>"Jose and his team are professional, punctual, friendly, and communicative. They've done work for me over the last year and I'm very impressed and satisfied with their work. Fair pricing, great service."</blockquote>
+    <div class="r-name">Steve L.</div><div class="r-loc">Summit Point</div>
+  </div>
+  <div class="r-card">
+    <blockquote>"Our front beds were a mess; we needed overgrown bushes removed, wild ground cover pulled out, and mulching. He was professional and responsive. We are very pleased with the work he did for us."</blockquote>
+    <div class="r-name">Jane Thompson</div><div class="r-loc">Senseny Glen</div>
+  </div>
+  <div class="r-card">
+    <blockquote>"Very respectful and showed up on time twice. I've already recommended them to a friend."</blockquote>
+    <div class="r-name">E. C.</div><div class="r-loc">Winchester</div>
+  </div>
+  <div class="r-card">
+    <blockquote>"Jose did some mulching and another landscaping project. I would recommend him to anyone. Great service, great price!"</blockquote>
+    <div class="r-name">V. W.</div><div class="r-loc">Winchester</div>
+  </div>
+  <div class="r-card">
+    <blockquote>"Jose has been a great landscaper for our home in Inwood. He is prompt and always communicates, reasonably priced, and always makes sure to share after pics."</blockquote>
+    <div class="r-name">Jessica Caro</div><div class="r-loc">Inwood</div>
+  </div>
+</div>
+</div>
+</section>
 
-          <div class="trust-item">
-            <h4>Real work, real results</h4>
-            <p>Before and after photos and clients show the quality of the work done based of their words.</p>
-          </div>
-        </div>
-      </div>
+<!-- PRICING -->
+<section id="pricing">
+<div class="container">
+<div style="text-align:center;margin-bottom:16px">
+  <div class="section-tag tag-green">Lawn Care Pricing</div>
+  <h2 class="section-title">Simple, clear pricing</h2>
+  <p class="section-sub">Routine mowing prices based on lawn size. Weekly service is discounted; biweekly is a little higher due to extra growth.</p>
+</div>
+<div class="pricing-grid">
+  <div class="price-card">
+    <h3>Small Lawn</h3>
+    <p class="desc">Townhomes, compact front/back yards</p>
+    <div class="price-row"><span>Weekly</span><strong>$50</strong></div>
+    <div class="price-row"><span>Biweekly</span><strong>$60</strong></div>
+  </div>
+  <div class="price-card">
+    <h3>Medium Lawn</h3>
+    <p class="desc">Average residential properties</p>
+    <div class="price-row"><span>Weekly</span><strong>$65</strong></div>
+    <div class="price-row"><span>Biweekly</span><strong>$75</strong></div>
+  </div>
+  <div class="price-card">
+    <h3>Large Lawn</h3>
+    <p class="desc">Larger lots with more mowing space</p>
+    <div class="price-row"><span>Weekly</span><strong>$85</strong></div>
+    <div class="price-row"><span>Biweekly</span><strong>$100</strong></div>
+  </div>
+</div>
+<p class="pricing-note">Pricing is based on standard lawn conditions. Overgrown grass, first cuts, steep hills, pet waste, and extra cleanup may increase the price.</p>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+<div class="container">
+<div style="text-align:center">
+  <div class="section-tag tag-green">How it works</div>
+  <h2 class="section-title">Simple process</h2>
+</div>
+<div class="process-grid">
+  <div class="process-step"><div class="step-num">1</div><h3>Reach out</h3><p>Send a text or use the booking form with what you need done.</p></div>
+  <div class="process-step"><div class="step-num">2</div><h3>Walkthrough</h3><p>I review the project, talk through details, and give you a clear price.</p></div>
+  <div class="process-step"><div class="step-num">3</div><h3>Job gets done</h3><p>Work completed with attention to detail, cleanup, and a professional finish.</p></div>
+  <div class="process-step"><div class="step-num">4</div><h3>Enjoy it</h3><p>Your property looks cleaner, sharper, and better maintained.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section id="contact">
+<div class="container">
+<div class="contact-grid">
+  <div class="contact-info">
+    <h2>Let's get your property looking right</h2>
+    <p>Whether you need recurring lawn care, mulch, a cleanup, or seasonal service — reach out and I'll get back to you about your project.</p>
+    <div class="contact-phone">📞 <a href="tel:+15712588573" style="color:#fff">(571) 258-8573</a></div>
+    <div class="contact-email">📧 info.josegonzalez08@gmail.com</div>
+    <div style="margin-top:20px">
+      <a href="https://nextdoor.com/pages/garcia-lawn-service-winchester-va/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.7);font-size:.9rem">→ Find us on Nextdoor</a>
     </div>
-  </section>
-
-  <section id="about">
-    <div class="container">
-      <span class="tag">About</span>
-      <h2 class="section-title">Built on hard work, trust, and real effort</h2>
-      <p class="section-text">
-        Garcia Property Services is focused on helping homeowners keep their properties clean,
-        sharp, and well maintained. From mowing and mulch to drainage, seasonal work, and cleanups,
-        the goal is simple: show up, do it right, and leave the place looking better than imagined.
-      </p>
-
-      <div class="about-grid">
-        <div class="about-card">
-          <p>
-            My name is Jose Garcia and I've been offering property maintenacne services here in Virginia to help cover my tuition at Shenandoah University..
-            This business is built around honest work and real results.Every project matters,
-            whether it is a simple mow, a mulch refresh, a cleanup, or a bigger transformation.
-          </p>
-          <p>
-            I care about the small details, communication, and making sure the final result feels
-            worth it for the homeowner. I believe that is what keeps people coming back as regular clients.
-          </p>
-          <p>
-            The photos on this site are real jobs and real progress. No fake stock portfolio.
-            Just a mix of before and afters actual work.
-          </p>
-        </div>
-
-        <div class="about-points">
-          <div class="point">
-            <h3>Reliable service</h3>
-            <p>Clear communication, dependable scheduling, and work done with consistency.</p>
-          </div>
-
-          <div class="point">
-            <h3>Real project experience</h3>
-            <p>Before and after results from mowing, cleanups, drainage, mulch, rock, and seasonal work.</p>
-          </div>
-
-          <div class="point">
-            <h3>Care for the finished look</h3>
-            <p>I am not just getting it done I am making it look clean, sharp, and professionally finished.</p>
-          </div>
-        </div>
-      </div>
+  </div>
+  <div class="booking-box">
+    <h3>Book a Service</h3>
+    <label for="bookService">Service needed</label>
+    <select id="bookService">
+      <option value="">Choose a service…</option>
+      <option value="Lawn Care (mowing, edging)">Lawn Care (mowing, edging)</option>
+      <option value="Mulch Install">Mulch Install</option>
+      <option value="Cleanup (leaf removal, debris)">Cleanup (leaf removal, debris)</option>
+      <option value="Gravel / Rock Work">Gravel / Rock Work</option>
+      <option value="Seasonal Service">Seasonal Service</option>
+      <option value="Landscape Touch-Up">Landscape Touch-Up</option>
+      <option value="Other">Other</option>
+    </select>
+    <label for="bookTown">Your town</label>
+    <input type="text" id="bookTown" placeholder="Winchester, Stephens City, etc."/>
+    <label for="bookDate">Preferred date</label>
+    <input type="date" id="bookDate"/>
+    <label for="bookDetails">Details (optional)</label>
+    <textarea id="bookDetails" placeholder="Describe the work you need…"></textarea>
+    <a id="smsBtn" href="#" class="btn btn-primary" onclick="buildSms(event)">Text to Book →</a>
+    <p class="booking-note">This sends a text to Jose. He'll confirm your appointment.</p>
+    <div style="text-align:center;margin-top:6px">
+      <a href="tel:+15712588573" style="color:var(--text-muted);font-size:.85rem">Or call directly: (571) 258-8573</a>
     </div>
-  </section>
+  </div>
+</div>
+</div>
+</section>
 
-  <section id="services">
-    <div class="container">
-      <div class="services-header">
-        <span class="tag">Services</span>
-        <h2 class="section-title">What I offer</h2>
-        <p class="section-text">
-          Genaral outdoor work that improves curb appeal and overall upkeep.
-        </p>
-      </div>
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-inner">
+  <div class="logo">EZ <span>Landscape Solutions</span></div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#gallery">Projects</a>
+    <a href="#reviews">Reviews</a>
+    <a href="about.html">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+<p class="footer-copy">&copy; 2026 EZ Landscape Solutions &middot; Winchester, VA &middot; (571) 258-8573</p>
+</div>
+</footer>
 
-      <div class="services-grid">
-        <div class="service-card">
-          <h3>Lawn Care</h3>
-          <p>Mowing, weedeating, edging, and recurring yard maintenance weekly or biweekly to keep your property looking clean and sharp.</p>
-        </div>
+<script>
+// Hero slideshow
+const heroSlides=document.querySelectorAll('.hero-slide');
+let heroIdx=0;
+if(heroSlides.length>1){
+  setInterval(()=>{
+    heroSlides[heroIdx].classList.remove('active');
+    heroIdx=(heroIdx+1)%heroSlides.length;
+    heroSlides[heroIdx].classList.add('active');
+  },6000);
+}
 
-        <div class="service-card">
-          <h3>Mulch Installs</h3>
-          <p>Fresh mulch installs and bed refreshes that instantly upgrade the look of your landscape.</p>
-        </div>
+// Mobile menu
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('burger').classList.remove('open');
+  });
+});
 
-        <div class="service-card">
-          <h3>Cleanups</h3>
-          <p>Leaf removal, debris cleanup, overgrowth cleanup, and general property refresh </p>
-        </div>
+// Booking SMS builder
+function buildSms(e){
+  e.preventDefault();
+  const svc=document.getElementById('bookService').value;
+  const town=document.getElementById('bookTown').value;
+  const date=document.getElementById('bookDate').value;
+  const details=document.getElementById('bookDetails').value;
+  if(!svc){alert('Please choose a service.');return;}
+  let body='Hi Jose, I\'d like to book: '+svc;
+  if(town) body+='. Location: '+town;
+  if(date) body+='. Preferred date: '+date;
+  if(details) body+='. Details: '+details;
+  body+='. Please confirm my appointment. Thanks!';
+  window.location.href='sms:+15712588573?&body='+encodeURIComponent(body);
+}
 
-        <div class="service-card">
-          <h3>Gravel &amp; Rock Work</h3>
-          <p>River rock and gravel installs, and cleanup around problem areas to improve function and appearance.</p>
-        </div>
-
-        <div class="service-card">
-          <h3>Seasonal Services</h3>
-          <p>Snow removal, seasonal yard cleanups, and property maintenance throughout the year.</p>
-        </div>
-
-        <div class="service-card">
-          <h3>Landscape Touch Ups</h3>
-          <p>Small improvements that make a big difference, including trimming, bed definition, and visual cleanup.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="why-us">
-    <div class="container">
-      <span class="tag">Why us?</span>
-      <h2 class="section-title">Why homeowners choose Garcia Property Services</h2>
-      <p class="section-text">
-        Because not only are you helping young adults chase there goal by providing work to pay for tuition and long term hope of getting a degree but because people want more than somebody who just rushes through the job. They want someone
-        who actually cares how it looks when it is done.
-      </p>
-
-      <div class="why-grid">
-        <div class="why-main">
-          <h3>Heart behind the work</h3>
-          <p>
-            I take pride in helping people feel better about their home the moment they pull into the driveway.
-            A clean lawn, fresh mulch, or a neat walkway can completely change
-            how a property feels.
-          </p>
-          <p>
-            That is why I focus on effort, detail, and making sure the final result actually stands out.
-            I want every project to look like real care went into it because it did.
-          </p>
-        </div>
-
-        <div class="why-list">
-          <div class="why-item">
-            <h4>Real before and after results</h4>
-            <p>You can actually see the work, not just read about it.</p>
-          </div>
-
-          <div class="why-item">
-            <h4>Personal and responsive</h4>
-            <p>Easy communication, clear expectations, and a more direct experience from start to finish.</p>
-          </div>
-
-          <div class="why-item">
-            <h4>Strong curb appeal mindset</h4>
-            <p>The goal is not just maintenance. It is making your property look noticeably better.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews">
-    <div class="container">
-      <span class="tag">Reviews</span>
-      <h2 class="section-title">What homeowners are saying</h2>
-      <p class="section-text">
-        Real recommendations from local homeowners who trusted Garcia Property Services and shared
-        their experience on Nextdoor.
-      </p>
-
-      <div class="reviews-grid">
-        <div class="review-card featured">
-          <p>
-            “Jose is amazing! My husband is a disabled veteran, we both work full time and have children,
-            one with special needs. I found Jose here on Nextdoor and he came out THE SAME DAY!
-            He was very thorough and even cleaned up the grass from the walk and driveway.
-            It’s clear he cares about his work and the people he helps. He’s never missed a mow since!”
-          </p>
-          <h4>Pam Cargo</h4>
-          <span>Carlisle Heights</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “I couldn’t be happier with the work done by Jose. He was punctual, professional,
-            and took great care in every detail of my yard. From mowing and edging to cleanup,
-            everything was done with a level of precision and pride that really shows.”
-          </p>
-          <h4>Lesley Watterson</h4>
-          <span>Sovereign Village</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “Jose has been taking care of my lawn for about 2 months and it looks amazing.
-            He's very communicative and timely, not to mention hard working and honest.”
-          </p>
-          <h4>Kristie Clark</h4>
-          <span>Greenbriar</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “Jose was recommended to us by a friend and he has done a great job on our lawn.
-            He's been reliable and very professional.”
-          </p>
-          <h4>Joann Baltimore</h4>
-          <span>Carlisle Heights</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “Jose and his team are professional, punctual, friendly, and communicative.
-            They’ve done work for me over the last year and I’m very impressed and satisfied
-            with their work. Fair pricing, great service.”
-          </p>
-          <h4>Steve L.</h4>
-          <span>Summit Point</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “Our front beds were a mess; we needed overgrown bushes removed, wild ground cover pulled out,
-            and mulching. He was professional and responsive. We are very pleased with the work he did for us.”
-          </p>
-          <h4>Jane Thompson</h4>
-          <span>Senseny Glen</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “I’ve been using Jose’s lawn service for a few weeks now, and I couldn’t be happier with the results.
-            Jose is incredibly reliable, professional, and clearly takes pride in his work.”
-          </p>
-          <h4>Jascelle Mayo</h4>
-          <span>Mill Race Estates</span>
-        </div>
-
-        <div class="review-card">
-          <p>
-            “Jose has been a great landscaper for our home in Inwood. He is prompt and always communicates,
-            reasonably priced, and always makes sure to share after pics. I would recommend his services to anyone!”
-          </p>
-          <h4>Jessica Caro</h4>
-          <span>Inwood</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery">
-    <div class="container">
-      <span class="tag">Gallery</span>
-      <h2 class="section-title">Project gallery</h2>
-      <p class="section-text">
-        Real project photos from jobs completed across mowing, mulch installs, drainage work,
-        cleanups, rock installs, and seasonal services.
-      </p>
-
-      <div class="gallery-slider">
-
-        <button class="gallery-arrow left" onclick="prevGallery()">❮</button>
-
-        <img id="galleryMain" src="Image 13.jpeg" alt="Project photo">
-
-        <button class="gallery-arrow right" onclick="nextGallery()">❯</button>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="process">
-    <div class="container">
-      <span class="tag">Simple process</span>
-      <h2 class="section-title">How it works</h2>
-      <p class="section-text">
-        A straightforward process that keeps things easy and clear from start to finish.
-      </p>
-
-      <div class="process-wrap">
-        <div class="process-steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <div>
-              <h4>Reach out</h4>
-              <p>Send your name, number, and what you are looking to get done.</p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-number">2</div>
-            <div>
-              <h4>Walkthrough or estimate</h4>
-              <p>I review the project, talk through the details, and give you a clear price.</p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-number">3</div>
-            <div>
-              <h4>Job gets done right</h4>
-              <p>The work is completed with attention to detail, cleanup, and a professional finished look.</p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-number">4</div>
-            <div>
-              <h4>Enjoy the result</h4>
-              <p>Your property looks cleaner, sharper, and better maintained.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="process-photo">
-          <img src="Image 15.jpeg" alt="Garcia Property Services project photo">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <span class="tag">Contact</span>
-      <h2 class="section-title" style="color:white;">Get an estimate</h2>
-      <p class="section-text" style="color:rgba(255,255,255,0.78);">
-        Fill out the form below and I will get back to you about your project.
-      </p>
-
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3>Let’s talk about your project</h3>
-          <p><strong>Phone:</strong> 571-258-8573</p>
-          <p><strong>Email:</strong> info.josegonzalez08@gmail.com</p>
-          <p>
-            Whether you need recurring lawn care, mulch, a cleanup, drainage work,
-            or a seasonal service, send over the details and I will reach out.
-          </p>
-        </div>
-
-        <form class="contact-form" action="mailto:info.josegonzalez08@gmail.com" method="post" enctype="text/plain">
-          <div class="form-row">
-            <div class="field">
-              <label for="first-name">First Name</label>
-              <input type="text" id="first-name" name="First Name" required>
-            </div>
-
-            <div class="field">
-              <label for="last-name">Last Name</label>
-              <input type="text" id="last-name" name="Last Name" required>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="Phone Number" required>
-            </div>
-
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="Email">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="project">What are you looking to get done?</label>
-            <textarea id="project" name="Project Description" placeholder="Tell me about the project..."></textarea>
-          </div>
-
-          <button type="submit" class="submit-btn">Send Request</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>Garcia Property Services © 2026 • College run property maintenance with real before and after results.</p>
-  </footer>
-
-  <script>
-    /* HERO SLIDESHOW */
-    const slides = document.querySelectorAll(".slide");
-    let currentSlide = 0;
-
-    function showNextSlide() {
-      slides[currentSlide].classList.remove("active");
-      currentSlide = (currentSlide + 1) % slides.length;
-      slides[currentSlide].classList.add("active");
-    }
-
-    setInterval(showNextSlide, 10000);
-
-    /* GALLERY SLIDER */
-      let galleryImages = [];
-      for (let i = 13; i <= 73; i++) {
-        galleryImages.push(`Image ${i}.jpeg`);
-      }
-      
-      let currentGallery = 0;
-      
-      function showGalleryImage() {
-        document.getElementById("galleryMain").src = galleryImages[currentGallery];
-      }
-      
-      function nextGallery() {
-        currentGallery = (currentGallery + 1) % galleryImages.length;
-        showGalleryImage();
-      }
-      
-      function prevGallery() {
-        currentGallery = (currentGallery - 1 + galleryImages.length) % galleryImages.length;
-        showGalleryImage();
-      }
-      showGalleryImage();
-
-  </script>
-
+// Lightbox
+function openLightbox(el){
+  const img=el.querySelector('img');
+  document.getElementById('lightbox-img').style.display='block';
+  document.getElementById('lightbox-img').src=img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
 </body>
 </html>
